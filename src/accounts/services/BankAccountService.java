@@ -7,7 +7,7 @@ import person.AccountOwner;
 import java.util.ArrayList;
 import java.util.List;
 
-public class BankAccountService {
+public class BankAccountService implements IBankAccountService {
 
     BankAccountFactory bankAccountFactory = new BankAccountFactory();
 

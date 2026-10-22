@@ -4,12 +4,16 @@ import accounts.serialization.BankAccountJsonSerializer;
 import accounts.serialization.BankAccountSerializer;
 import accounts.serialization.BankAccountXmlSerializer;
 import accounts.services.BankAccountService;
+import accounts.services.IBankAccountService;
+import accounts.services.decorators.BankAccountWithLoggerService;
+import accounts.services.decorators.BankAccountWithLoggerWithTimeService;
 import person.AccountOwner;
 import person.factories.AccountOwnerFactory;
 import person.services.AccountOwnerService;
 import transfer.DepositTransferService;
 import transfer.WithdrawTransferService;
 
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,14 +22,33 @@ public class Main {
     public static void main(String[] args) {
 
         AccountOwnerService accountOwnerService = new AccountOwnerService();
-        BankAccountService bankAccountService = new BankAccountService();
+
+        IBankAccountService bankAccountService
+                = new BankAccountService();
+        IBankAccountService bankAccountWithLoggerService
+                = new BankAccountWithLoggerService(bankAccountService);
+        IBankAccountService bankAccountWithTimeLoggerService
+                = new BankAccountWithLoggerWithTimeService(bankAccountService);
+        IBankAccountService bankAccountWithLoggerAndTimeLoggerService
+                = new BankAccountWithLoggerService(bankAccountWithTimeLoggerService);
 
         AccountOwner accountOwner = accountOwnerService.createAccountOwner("Tomas", "Pesek");
 
+        System.out.println("ORIGINAL");
         BankAccount bankAccount = bankAccountService.createCurrentBankAccount(accountOwner, 500);
-        BankAccount studentAccount = bankAccountService.createStudentBankAccount(accountOwner, 500, "Delta");
-        BankAccount savingAccount = bankAccountService.createSavingBankAccount(accountOwner, 500);
-        BankAccount businessAccount = bankAccountService.createBusinessBankAccount(accountOwner, 500);
+        System.out.println("========");
+
+        System.out.println("WITH LOGGER");
+        BankAccount studentAccount = bankAccountWithLoggerService.createStudentBankAccount(accountOwner, 500, "Delta");
+        System.out.println("========");
+
+        System.out.println("WITH TIME LOGGER");
+        BankAccount savingAccount = bankAccountWithTimeLoggerService.createSavingBankAccount(accountOwner, 500);
+        System.out.println("========");
+
+        System.out.println("WITH LOGGER AND TIME LOGGER");
+        BankAccount businessAccount = bankAccountWithLoggerAndTimeLoggerService.createBusinessBankAccount(accountOwner, 500);
+        System.out.println("========");
 
         BankAccountSerializer bankAccountJsonSerializer = new BankAccountGsonSerializer();
         BankAccountSerializer bankAccountXmlSerializer = new BankAccountXmlSerializer();
