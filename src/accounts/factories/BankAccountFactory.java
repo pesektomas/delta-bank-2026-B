@@ -8,7 +8,11 @@ import java.util.UUID;
 
 public class BankAccountFactory {
 
-    AccountNumberGenerator accountNumberGenerator = new AccountNumberGenerator("0800");
+    AccountNumberGenerator accountNumberGenerator;
+
+    public BankAccountFactory(AccountNumberGenerator accountNumberGenerator) {
+        this.accountNumberGenerator = accountNumberGenerator;
+    }
 
     public BankAccount createCurrentBankAccount(AccountOwner accountOwner, double balance) {
         BankAccount currentAccount = new CurrentAccount(accountOwner, balance);

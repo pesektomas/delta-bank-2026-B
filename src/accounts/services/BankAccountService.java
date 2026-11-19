@@ -9,9 +9,13 @@ import java.util.List;
 
 public class BankAccountService implements IBankAccountService {
 
-    BankAccountFactory bankAccountFactory = new BankAccountFactory();
-
     List<BankAccount> bankAccounts = new ArrayList<>();
+
+    BankAccountFactory bankAccountFactory;
+
+    public BankAccountService(BankAccountFactory bankAccountFactory) {
+        this.bankAccountFactory = bankAccountFactory;
+    }
 
     public BankAccount createCurrentBankAccount(AccountOwner accountOwner, double balance) {
         BankAccount currentAccount = bankAccountFactory.createCurrentBankAccount(accountOwner, balance);

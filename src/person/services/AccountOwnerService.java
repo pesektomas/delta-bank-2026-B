@@ -9,9 +9,13 @@ import java.util.UUID;
 
 public class AccountOwnerService {
 
-    AccountOwnerFactory accountOwnerFactory = new AccountOwnerFactory();
-
     List<AccountOwner> accountOwners = new LinkedList<>();
+
+    AccountOwnerFactory accountOwnerFactory; // new AccountOwnerFactory()
+
+    public AccountOwnerService(AccountOwnerFactory accountOwnerFactory) {
+        this.accountOwnerFactory = accountOwnerFactory;
+    }
 
     public AccountOwner createAccountOwner(String name, String lastName)
     {
