@@ -1,20 +1,19 @@
 package accounts.services;
 
+import com.google.inject.Singleton;
+
 import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
+@Singleton
 public class AccountNumberGenerator {
 
     private static final int[] WEIGHTS = {6, 3, 7, 9, 10, 5, 8, 4, 2, 1};
 
-    private final String bankCode;
+    private final String bankCode = "2010";
     private final Random random = new Random();
     private final Set<String> issuedNumbers = new HashSet<>();
-
-    public AccountNumberGenerator(String bankCode) {
-        this.bankCode = bankCode;
-    }
 
     public String generate() {
         String number;

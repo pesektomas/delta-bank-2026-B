@@ -1,16 +1,16 @@
 package accounts.serialization;
 
 import accounts.BankAccount;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 
 import java.util.List;
 
+@Singleton
 public class BankAccountJsonSerializer implements BankAccountSerializer {
 
+    @Inject
     BankAccountSerializeFactory bankAccountSerializeFactory;
-
-    public BankAccountJsonSerializer(BankAccountSerializeFactory bankAccountSerializeFactory) {
-        this.bankAccountSerializeFactory = bankAccountSerializeFactory;
-    }
 
     public String serializeAll(List<BankAccount> bankAccounts) {
         StringBuilder builder = new StringBuilder();

@@ -3,8 +3,6 @@ package accounts;
 // 2010
 
 import notifier.ConsoleNotifierService;
-import notifier.EmailNotifierService;
-import notifier.NotifierService;
 import person.AccountOwner;
 
 import java.util.UUID;
@@ -19,8 +17,6 @@ public abstract class BankAccount {
     private String accountNumber;
 
     private double balance;
-
-    private NotifierService notifierService = new ConsoleNotifierService();
 
     public BankAccount(AccountOwner accountOwner) {
         this.accountOwner = accountOwner;

@@ -2,17 +2,17 @@ package accounts.factories;
 
 import accounts.*;
 import accounts.services.AccountNumberGenerator;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import person.AccountOwner;
 
 import java.util.UUID;
 
+@Singleton
 public class BankAccountFactory {
 
+    @Inject
     AccountNumberGenerator accountNumberGenerator;
-
-    public BankAccountFactory(AccountNumberGenerator accountNumberGenerator) {
-        this.accountNumberGenerator = accountNumberGenerator;
-    }
 
     public BankAccount createCurrentBankAccount(AccountOwner accountOwner, double balance) {
         BankAccount currentAccount = new CurrentAccount(accountOwner, balance);
